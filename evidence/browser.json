@@ -1,0 +1,30 @@
+{
+  "id": 3,
+  "signers": [
+    "0x2C2f29694d55f5a5c5A55640A9721E1801158A0a",
+    "0x44B9579f8D995c51Cf5cAd8d37ab55a382a5Af05"
+  ],
+  "hashes": {
+    "open": "0x6dca1968740b2d057720d6e65a2000d58a840087b4958c410deb8b8ca0886319",
+    "verify": "0x4f24cdfd1edb8997028a44363b4c5a6f7a04ae1700f1c0ec30e96e6b38c5e628",
+    "accept": "0x032d708d3aebb82bbbe3ba32b2f7b3e004aa21c369d6be1668ed788a09820a68"
+  },
+  "signer": "Ephemeral browser accounts",
+  "final": {
+    "label": "Browser waterfront handoff",
+    "owner": "0x2C2f29694d55f5a5c5A55640A9721E1801158A0a",
+    "recipient": "0x44b9579f8d995c51cf5cad8d37ab55a382a5af05",
+    "stations": [
+      "66dd1d0f-0aca-11e7-82f6-3863bb44ef7c",
+      "c190f78c-77ad-469e-aecc-e2af7bb6d92a"
+    ],
+    "minimum": 1,
+    "status": "ACCEPTED",
+    "findings": [
+      "READY",
+      "READY"
+    ],
+    "selected": "66dd1d0f-0aca-11e7-82f6-3863bb44ef7c",
+    "accepted_by": "0x44B9579f8D995c51Cf5cAd8d37ab55a382a5Af05"
+  }
+}

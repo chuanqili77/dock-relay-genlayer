@@ -27,8 +27,8 @@ app.innerHTML = `<header><a href="#" class="brand">Dock<span>Relay</span></a><na
 <aside id="network" hidden><span>Stable Studionet required</span><button id="switch" type="button">Switch network</button></aside>
 <div class="canvas"><section class="intro"><p class="eyebrow">NEW YORK · BIKE SHARE DISPATCH</p><h1>Meet at<br><em>the dock.</em></h1>
 <p>Pick your meetup stations. Verify live rental capacity. Hand off the first available stop to your ride lead.</p>
-<div class="introductions"><button id="new" class="primary">Plan a meetup ↗</button><a href="#lookup">Find a dispatch ↓</a></div></section>
-<section class="route" aria-labelledby="route-title"><div class="route-top"><span class="eyebrow">DISPATCH ROUTE</span><span>NYC / GBFS</span></div><div class="route-body" id="route" aria-live="polite"></div><div class="route-foot"><a href="${statusUrl}" target="_blank" rel="noreferrer">Citi Bike station feed ↗</a><span>Availability is observed at verification.</span></div></section></div>
+<div class="introductions"><button id="new" class="primary">Plan a meetup</button><a href="#lookup">Find a dispatch ↓</a></div></section>
+<section class="route" aria-labelledby="route-title"><div class="route-top"><span class="eyebrow">DISPATCH ROUTE</span><span>NYC / GBFS</span></div><div class="route-body" id="route" aria-live="polite"></div><div class="route-foot"><a href="${statusUrl}" target="_blank" rel="noreferrer">Citi Bike station feed</a><span>Availability is observed at verification.</span></div></section></div>
 <section class="work" id="lookup"><div><span class="eyebrow">PUBLIC RECORDS</span><h2>Field log</h2><p>Follow the station decision and handoff from the chain.</p></div>
 <div><form id="lookup-form"><label for="ticket">Dispatch number</label><div class="line"><input id="ticket" type="number" min="1" required><button class="primary">Open record</button></div></form><div id="cases"></div></div></section>
 <section id="compose" class="work" hidden><div><span class="eyebrow">RIDE PLANNING</span><h2>Set the order.</h2><p>Choose two to four stops in priority order and nominate the wallet that can accept the handoff.</p></div>
@@ -38,7 +38,7 @@ app.innerHTML = `<header><a href="#" class="brand">Dock<span>Relay</span></a><na
 <label>Find a Citi Bike station<input id="search" autocomplete="off" placeholder="Station name"></label><div id="choices"></div><ol id="chosen"></ol>
 <div id="draft-action"></div></form></section>
 <section id="activity" aria-live="polite"></section>
-<footer><strong>Dock Relay</strong><span>Stable Studionet · 61999</span>${address ? `<a href="${explorer}/address/${address}">Contract ↗</a>` : ''}</footer>`
+<footer><strong>Dock Relay</strong><span>Stable Studionet · 61999</span>${address ? `<a href="${explorer}/address/${address}">Contract</a>` : ''}</footer>`
 const $ = id => document.getElementById(id)
 const wallet = wallets(setIdentity)
 let write = (payload, account) => wallet.write(payload, account)
@@ -50,7 +50,7 @@ function chrome() {
 }
 function eventNotice(message) {
   notice = message
-  $('activity').innerHTML = notice ? `<p role="status">${esc(notice)} ${tx ? `<a href="${explorer}/tx/${tx}">Transaction ↗</a>` : ''} ${failedRead ? '<button id="retry" class="primary">Retry readback</button>' : ''}</p>` : ''
+  $('activity').innerHTML = notice ? `<p role="status">${esc(notice)} ${tx ? `<a href="${explorer}/tx/${tx}">Transaction</a>` : ''} ${failedRead ? '<button id="retry" class="primary">Retry readback</button>' : ''}</p>` : ''
   if (failedRead) $('retry').onclick = retryRead
 }
 const nameOf = id => stations.find(station => station.station_id === id)?.name ??
@@ -68,7 +68,7 @@ function renderRoute(message = '') {
     <p>${current.minimum} bikes minimum · first qualifying station wins</p>
     <ol class="stops">${current.stations.map((id,i) => `<li class="${id === current.selected ? 'winner' : ''}"><strong>${esc(nameOf(id))}</strong><small>${esc(words[current.findings[i]] ?? 'Awaiting verification')}${id === current.selected ? ' · selected meetup' : ''}</small></li>`).join('')}</ol>
     <p class="participants">Owner <code>${esc(current.owner)}</code><br>Ride lead <code>${esc(current.recipient)}</code></p><p>${next}</p>
-    ${e ? `<div class="receipt-links">${Object.entries(e.transactions).map(([key,hash]) => `<a href="${explorer}/tx/${hash}">${esc(key)} ↗</a>`).join('')}</div>` : ''}<div id="route-actions"></div>`
+    ${e ? `<div class="receipt-links">${Object.entries(e.transactions).map(([key,hash]) => `<a href="${explorer}/tx/${hash}">${esc(key)}</a>`).join('')}</div>` : ''}<div id="route-actions"></div>`
   updateActions()
 }
 function updateActions() {
@@ -178,7 +178,7 @@ $('switch').onclick = () => wallet.switchNetwork().catch(error => eventNotice(er
 $('show-records').onclick = () => $('lookup').scrollIntoView()
 $('new').onclick = () => {$('compose').hidden = false;$('compose').scrollIntoView()}
 $('lookup-form').onsubmit = event => {event.preventDefault();openTicket(Number($('ticket').value)).catch(error => eventNotice(error.message))}
-$('cases').innerHTML = cases.map(item => `<button class="case" data-ticket="${item.id}">${esc(item.title)} ↗</button>`).join('')
+$('cases').innerHTML = cases.map(item => `<button class="case" data-ticket="${item.id}">${esc(item.title)}</button>`).join('')
 $('cases').querySelectorAll('button').forEach(node => node.onclick = () => openTicket(Number(node.dataset.ticket)).catch(error => eventNotice(error.message)))
 function renderChoices() {
   const query = $('search').value.toLowerCase().trim()
@@ -196,7 +196,7 @@ $('draft').onsubmit = event => {
   const data = new FormData(event.target)
   if (chosen.length < 2) return eventNotice('Choose at least two stations.')
   if (same(identity.address,data.get('recipient'))) return eventNotice('Choose a ride lead wallet different from the dispatch owner.')
-  confirm('open_dispatch',[data.get('label'),data.get('recipient'),chosen.join(','),Number(data.get('minimum')),crypto.randomUUID().replaceAll('-','')],'Open meetup dispatch')
+  confirm('open_dispatch',[data.get('label'),data.get('recipient'),chosen.join(','),Number(data.get('minimum')),crypto.randomUUID().replaceAll('-','')],'Open '+data.get('label').trim()+' · '+chosen.map(nameOf).join(' → ')+' · '+data.get('minimum')+' bikes minimum · ride lead '+short(data.get('recipient')))
 }
 if (import.meta.env.VITE_BROWSER_ACCEPTANCE === '1') {
   const {installAcceptance} = await import('./test-wallet.js')
@@ -206,7 +206,10 @@ chrome()
 updateActions()
 renderRoute()
 const deepLink = /^#dispatch-(\d+)$/.exec(location.hash)
-if (deepLink || cases.length) openTicket(deepLink ? Number(deepLink[1]) : cases[0].id).catch(error => renderRoute(error.message))
+if (deepLink || cases.length) {
+  renderRoute('Reading the finalized dispatch…')
+  openTicket(deepLink ? Number(deepLink[1]) : cases[0].id).catch(error => renderRoute(error.message))
+}
 fetch(infoUrl).then(response => {
   if (!response.ok) throw Error('Station directory unavailable.')
   return response
@@ -215,5 +218,6 @@ fetch(infoUrl).then(response => {
   return response.json()
 }).then(payload => {
   stations = payload.data.stations
-  renderRoute()
+  renderChoices()
+  if (current) renderRoute()
 }).catch(() => {$('search').placeholder = 'Station directory unavailable'; $('search').disabled=true})
