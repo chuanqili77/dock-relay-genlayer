@@ -1,0 +1,6 @@
+
+✓ Lint passed (3 checks)
+✓ Validation passed
+  Contract: DockRelay
+  Methods: 6 (3 view, 3 write)
+1a4545b6d108ccc56b4e033b5cae2aaa5951bfc9bf58437e271d74616d4965b1  contracts/dock_relay.py

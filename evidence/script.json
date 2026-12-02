@@ -1,0 +1,235 @@
+{
+  "network": 61999,
+  "signer": "SDK ephemeral script accounts",
+  "address": "0xb5b4406D09625a663aB7301189f9bA6C696Dc6e9",
+  "cases": [
+    {
+      "title": "Village morning meetup",
+      "held": false,
+      "candidateSnapshot": [
+        {
+          "station_id": "66dd1d0f-0aca-11e7-82f6-3863bb44ef7c",
+          "num_bikes_available": 24,
+          "num_bikes_disabled": 6,
+          "num_docks_available": 0,
+          "num_docks_disabled": 0,
+          "is_installed": 1,
+          "is_renting": 1,
+          "is_returning": 1,
+          "last_reported": 1796199345,
+          "legacy_id": "3109",
+          "num_ebikes_available": 10,
+          "num_scooters_available": 0,
+          "num_scooters_unavailable": 0,
+          "eightd_has_available_keys": false,
+          "name": "Banker St & Meserole Ave"
+        },
+        {
+          "station_id": "c190f78c-77ad-469e-aecc-e2af7bb6d92a",
+          "num_bikes_available": 17,
+          "num_bikes_disabled": 3,
+          "num_docks_available": 0,
+          "num_docks_disabled": 1,
+          "is_installed": 1,
+          "is_renting": 1,
+          "is_returning": 1,
+          "last_reported": 1796199346,
+          "legacy_id": "4307",
+          "num_ebikes_available": 2,
+          "num_scooters_available": 0,
+          "num_scooters_unavailable": 0,
+          "eightd_has_available_keys": false,
+          "name": "26 Ave & 2 St"
+        }
+      ],
+      "feedLastUpdated": 1796199476,
+      "participants": {
+        "owner": "0x1AF4783C396C47D5Ae48b939f1d031B23CD76456",
+        "nominee": "0x9d293b6F178043253472772D4EA2433E5D0F4503"
+      },
+      "transactions": {
+        "Open": {
+          "hash": "0x9937520e454b33b65ef0571cd44581e4808f1fb06a55b852d7755fd5d7c02724",
+          "sender": "0x1AF4783C396C47D5Ae48b939f1d031B23CD76456",
+          "functionName": "open_dispatch",
+          "args": [
+            "Village morning meetup",
+            "0x9d293b6F178043253472772D4EA2433E5D0F4503",
+            "66dd1d0f-0aca-11e7-82f6-3863bb44ef7c,c190f78c-77ad-469e-aecc-e2af7bb6d92a",
+            1,
+            "d4bd6ca22a1e2a71a6ca95ea6d4d12ab"
+          ],
+          "status": "FINALIZED",
+          "consensus": "MAJORITY_AGREE",
+          "execution": "SUCCESS"
+        },
+        "Verification": {
+          "hash": "0x9fdd57b24f33118ab6a6ac5c2f9b836dacb080e68cc99683bbde7cf9f37d62f8",
+          "sender": "0x1AF4783C396C47D5Ae48b939f1d031B23CD76456",
+          "functionName": "resolve",
+          "args": [
+            1
+          ],
+          "status": "FINALIZED",
+          "consensus": "MAJORITY_AGREE",
+          "execution": "SUCCESS"
+        },
+        "Handoff": {
+          "hash": "0x1e290eb38b256f431fd4c567330a280d780caafb22b442f9a97dff937618ac90",
+          "sender": "0x9d293b6F178043253472772D4EA2433E5D0F4503",
+          "functionName": "accept",
+          "args": [
+            1
+          ],
+          "status": "FINALIZED",
+          "consensus": "MAJORITY_AGREE",
+          "execution": "SUCCESS"
+        },
+        "Owner cannot accept": {
+          "hash": "0xb03589d9c40540e38725c1e31c181f1b685c8a4121f45c5552aeeac55b4bbaf8",
+          "sender": "0x1AF4783C396C47D5Ae48b939f1d031B23CD76456",
+          "functionName": "accept",
+          "args": [
+            1
+          ],
+          "expectedError": "RECIPIENT_ONLY",
+          "actualError": "RECIPIENT_ONLY",
+          "status": "FINALIZED",
+          "consensus": "MAJORITY_AGREE",
+          "execution": "ERROR"
+        },
+        "Repeated handoff": {
+          "hash": "0xe47d65631de94b20f7cd859c56302856d7d22c00f972cbd8889591dc978dba24",
+          "sender": "0x9d293b6F178043253472772D4EA2433E5D0F4503",
+          "functionName": "accept",
+          "args": [
+            1
+          ],
+          "expectedError": "NO_OPEN_ASSIGNMENT",
+          "actualError": "NO_OPEN_ASSIGNMENT",
+          "status": "FINALIZED",
+          "consensus": "MAJORITY_AGREE",
+          "execution": "ERROR"
+        }
+      },
+      "id": 1,
+      "final": {
+        "label": "Village morning meetup",
+        "owner": "0x1AF4783C396C47D5Ae48b939f1d031B23CD76456",
+        "recipient": "0x9d293b6f178043253472772d4ea2433e5d0f4503",
+        "stations": [
+          "66dd1d0f-0aca-11e7-82f6-3863bb44ef7c",
+          "c190f78c-77ad-469e-aecc-e2af7bb6d92a"
+        ],
+        "minimum": 1,
+        "status": "ACCEPTED",
+        "findings": [
+          "READY",
+          "READY"
+        ],
+        "selected": "66dd1d0f-0aca-11e7-82f6-3863bb44ef7c",
+        "accepted_by": "0x9d293b6F178043253472772D4EA2433E5D0F4503"
+      }
+    },
+    {
+      "title": "Unavailable dock fallback",
+      "held": true,
+      "candidateSnapshot": [
+        {
+          "station_id": "66dc292c-0aca-11e7-82f6-3863bb44ef7c",
+          "num_bikes_available": 0,
+          "num_bikes_disabled": 0,
+          "num_docks_available": 0,
+          "num_docks_disabled": 0,
+          "is_installed": 0,
+          "is_renting": 0,
+          "is_returning": 0,
+          "last_reported": 86400,
+          "legacy_id": "465",
+          "num_ebikes_available": 0,
+          "eightd_has_available_keys": false,
+          "name": "Broadway & W 41 St"
+        },
+        {
+          "station_id": "475c44e1-31e3-4c60-b071-af2ca3f7618c",
+          "num_bikes_available": 0,
+          "num_bikes_disabled": 0,
+          "num_docks_available": 0,
+          "num_docks_disabled": 0,
+          "is_installed": 0,
+          "is_renting": 0,
+          "is_returning": 0,
+          "last_reported": 86400,
+          "legacy_id": "4915",
+          "num_ebikes_available": 0,
+          "eightd_has_available_keys": false,
+          "name": "Prospect Pl & Nostrand Ave"
+        }
+      ],
+      "feedLastUpdated": 1796199476,
+      "participants": {
+        "owner": "0xA877D2d7DDCead24C844BAb7456d672663f33F67",
+        "nominee": "0xA6FA9D377AF98df7b652FE0A1e8E2F911F4fBE7A"
+      },
+      "transactions": {
+        "Open": {
+          "hash": "0x30a0812e7f206b030e9d4bd37241ed9662c27d8e77a8ac8ef24ac4b32483bbdb",
+          "sender": "0xA877D2d7DDCead24C844BAb7456d672663f33F67",
+          "functionName": "open_dispatch",
+          "args": [
+            "Unavailable dock fallback",
+            "0xA6FA9D377AF98df7b652FE0A1e8E2F911F4fBE7A",
+            "66dc292c-0aca-11e7-82f6-3863bb44ef7c,475c44e1-31e3-4c60-b071-af2ca3f7618c",
+            20,
+            "3fb50509f5926ad6442c2cadaadcaa5b"
+          ],
+          "status": "FINALIZED",
+          "consensus": "MAJORITY_AGREE",
+          "execution": "SUCCESS"
+        },
+        "Verification": {
+          "hash": "0x55a824328b3c89525442ed6e95cb635223b25745f26510ff2bd2e4114db9d877",
+          "sender": "0xA877D2d7DDCead24C844BAb7456d672663f33F67",
+          "functionName": "resolve",
+          "args": [
+            2
+          ],
+          "status": "FINALIZED",
+          "consensus": "MAJORITY_AGREE",
+          "execution": "SUCCESS"
+        },
+        "Paused handoff": {
+          "hash": "0xa02e57f1fdd2c2345738df2de7a7b0ab2817c40ad2f1bc0e6af9aa040a87cbab",
+          "sender": "0xA6FA9D377AF98df7b652FE0A1e8E2F911F4fBE7A",
+          "functionName": "accept",
+          "args": [
+            2
+          ],
+          "expectedError": "NO_OPEN_ASSIGNMENT",
+          "actualError": "NO_OPEN_ASSIGNMENT",
+          "status": "FINALIZED",
+          "consensus": "MAJORITY_AGREE",
+          "execution": "ERROR"
+        }
+      },
+      "id": 2,
+      "final": {
+        "label": "Unavailable dock fallback",
+        "owner": "0xA877D2d7DDCead24C844BAb7456d672663f33F67",
+        "recipient": "0xa6fa9d377af98df7b652fe0a1e8e2f911f4fbe7a",
+        "stations": [
+          "66dc292c-0aca-11e7-82f6-3863bb44ef7c",
+          "475c44e1-31e3-4c60-b071-af2ca3f7618c"
+        ],
+        "minimum": 20,
+        "status": "HELD",
+        "findings": [
+          "UNAVAILABLE",
+          "UNAVAILABLE"
+        ],
+        "selected": "",
+        "accepted_by": ""
+      }
+    }
+  ]
+}

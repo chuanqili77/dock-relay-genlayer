@@ -1,0 +1,39 @@
+[
+  {
+    "id": 1,
+    "title": "Village morning meetup",
+    "stations": [
+      {
+        "id": "66dd1d0f-0aca-11e7-82f6-3863bb44ef7c",
+        "name": "Banker St & Meserole Ave"
+      },
+      {
+        "id": "c190f78c-77ad-469e-aecc-e2af7bb6d92a",
+        "name": "26 Ave & 2 St"
+      }
+    ],
+    "transactions": {
+      "Open": "0x9937520e454b33b65ef0571cd44581e4808f1fb06a55b852d7755fd5d7c02724",
+      "Verification": "0x9fdd57b24f33118ab6a6ac5c2f9b836dacb080e68cc99683bbde7cf9f37d62f8",
+      "Handoff": "0x1e290eb38b256f431fd4c567330a280d780caafb22b442f9a97dff937618ac90"
+    }
+  },
+  {
+    "id": 2,
+    "title": "Unavailable dock fallback",
+    "stations": [
+      {
+        "id": "66dc292c-0aca-11e7-82f6-3863bb44ef7c",
+        "name": "Broadway & W 41 St"
+      },
+      {
+        "id": "475c44e1-31e3-4c60-b071-af2ca3f7618c",
+        "name": "Prospect Pl & Nostrand Ave"
+      }
+    ],
+    "transactions": {
+      "Open": "0x30a0812e7f206b030e9d4bd37241ed9662c27d8e77a8ac8ef24ac4b32483bbdb",
+      "Verification": "0x55a824328b3c89525442ed6e95cb635223b25745f26510ff2bd2e4114db9d877"
+    }
+  }
+]
